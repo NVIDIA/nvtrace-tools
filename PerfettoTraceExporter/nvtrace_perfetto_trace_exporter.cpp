@@ -276,7 +276,7 @@ static bool GetTsfActivityTimespan(TsfDatabaseReader& databaseReader, const UtcT
             upperCalibrationPoint = calibrationPoints.back();
         }
 
-        // Check the upper timestamp including the next data block in case a correlated HES event is present
+        // Check the upper timestamp including the next data block in case a correlated GPU HW trace event is present
         if (dataBlockIndex + 1 < historyDataBlockRange.endDataBlockIndex)
         {
             dataModel = BuildDataBlockDataModel(databaseReader, dataBlockIndex, dataBlockIndex + 2, nv::trace::Codec::InvalidTimestamp, fullTimespan.endUtcNsec);

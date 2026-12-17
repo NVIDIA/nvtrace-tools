@@ -16,7 +16,7 @@ By default, press Enter to trigger a snapshot. Each successful trigger writes a 
 
 - `--duration-ms <ms>`: lookback history duration; default `1000`.
 - `--future-duration-ms <ms>`: additional interval captured after the trigger; default `0`.
-- `--stop-on-enter-key`: wait for Enter before each snapshot; default `true`.
+- `--stop-on-enter-key=<bool>`: wait for Enter before each snapshot; default `true`. Set `--stop-on-enter-key=false` to take a snapshot every `--trigger-interval-ms` milliseconds instead.
 - `--trigger-interval-ms <ms>`: debug-only automatic trigger interval; default `2000`.
 - `--output-dir <path>`: output directory for snapshot databases; default is the current directory.
 - `--data-block-size <MiB>`: TSF data-block size; default `10`.

@@ -25,6 +25,8 @@ Perfetto output files are named `snapshot-<number>.perfetto-trace.zip`.
 
 ## Options
 
+Give a boolean option its value after `=`, as in `--perfetto=true`. If a space comes before the value, the tool ignores the value and turns the option on.
+
 - `--snapshot-ms <ms>`: snapshot interval; default `30000`.
 - `--data-rate <MiB/s>`: expected average trace-data rate used for storage sizing; default `12`.
 - `--data-block-size <MiB>`: TSF data-block size; default `10`.
@@ -32,16 +34,16 @@ Perfetto output files are named `snapshot-<number>.perfetto-trace.zip`.
 - `--max-attach-size <MiB>`: maximum snapshot attachment size, rounded to whole blocks; default `100`.
 - `--max-retained-shm <MiB>`: provider shared memory retained after process exit; default `2048`.
 - `--duration-ms <ms>`: maximum runtime; default is unlimited.
-- `--stop-on-enter-key <bool>`: stop when Enter is pressed; default `true`.
+- `--stop-on-enter-key=<bool>`: stop when Enter is pressed; default `true`.
 - `--output-dir <path>`: parent directory for the per-run directory.
 - `--db <path>`: DuckDB database to create or update; default `snapshots.duckdb` in the per-run directory.
 - `--db-flush-threshold <MiB>`: memory of buffered rows per table before they are upserted into the database; `0` disables the memory limit and flushes every 204800 rows instead; default `16`.
 - `--db-memory-limit <MiB>`: memory DuckDB may use, including its cache of database pages; `0` keeps DuckDB's default of 80% of physical memory; default `0`.
-- `--keep-work-files <bool>`: retain temporary TSF files; default `false`.
-- `--perfetto <bool>`: also export each completed snapshot to Perfetto; default `false`.
-- `--enable-debug-events <bool>`: include debug events in Perfetto output; default `false`.
-- `--show-data-rate <bool>`: display a live data-rate and volume meter; default `false`.
-- `--show-schema-only <bool>`: print the SQL that creates all tables, then exit; default `false`.
+- `--keep-work-files=<bool>`: retain temporary TSF files; default `false`.
+- `--perfetto=<bool>`: also export each completed snapshot to Perfetto; default `false`.
+- `--enable-debug-events=<bool>`: include debug events in Perfetto output; default `false`.
+- `--show-data-rate=<bool>`: display a live data-rate and volume meter; default `false`.
+- `--show-schema-only=<bool>`: print the SQL that creates all tables, then exit; default `false`.
 - `--ignore <provider_type>`: omit one or more comma-separated providers. See the [common provider-filtering documentation](../README.md#common-provider-filtering).
 - `--help`: print usage.
 
@@ -49,14 +51,15 @@ Perfetto output files are named `snapshot-<number>.perfetto-trace.zip`.
 
 For each snapshot, the export hook builds a data model and writes it through `NvTraceTableExporter.h` into one working DuckDB database.
 
-`NvTraceDuckDbTableSink.h` implements the schema in Duck DB. It could be replaced with another sink for a different database.
+`NvTraceDuckDbTableSink.h` implements the schema in DuckDB. It could be replaced with another sink for a different database.
 
 ## Schema
 
-`NvTraceTableSchema.h` defines the database schema in a database agnostic way. 
+`NvTraceTableSchema.h` defines the database schema in a database-agnostic way.
 To see the SQL version of the schema, use the `--show-schema-only` flag.
 The schema is designed to support multiple nodes and have all of the relevant captured information.
 
+```text
 Exported Schema
 ├── Capture and system
 │   ├── traces
@@ -116,3 +119,4 @@ Exported Schema
 └── Cross-domain projection data
     ├── nvtx_gpu_projection_segments
     └── nvtx_gpu_projection_spans (view)
+```
